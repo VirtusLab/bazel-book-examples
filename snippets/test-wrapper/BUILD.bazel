@@ -1,0 +1,18 @@
+load("@rules_shell//shell:sh_test.bzl", "sh_test")
+
+# The test prints a few facts that Bazel's test wrapper prepared before the
+# script started.
+sh_test(
+    name = "env_test",
+    size = "small",
+    srcs = ["env_test.sh"],
+    data = ["greeting.txt"],
+)
+
+# A genrule runs its cmd through the action shell, so --shell_executable
+# changes its command line. Compare it with the TestRunner action in aquery.
+genrule(
+    name = "shell_probe",
+    outs = ["shell_probe.txt"],
+    cmd = "echo probe > $@",
+)

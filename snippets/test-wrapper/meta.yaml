@@ -1,0 +1,34 @@
+id: snippets/test-wrapper
+title: The Test Wrapper Around Every Test
+description: >-
+  Shows that on Linux and macOS Bazel launches each test through
+  test-setup.sh: the TestRunner action's command line names the wrapper
+  rather than the test, the wrapper writes the header of test.log and
+  prepares the environment, `bazel run` on a test uses the same wrapper,
+  and --shell_executable changes the genrule shell but not the test wrapper.
+  The last command hides Bash from the wrapper's `#!/usr/bin/env bash` line
+  to simulate a worker without Bash, so the test fails before the test
+  script starts.
+refs:
+  - "1.2.11:TestWrapper"
+  - "3.2.6:HermeticitySettings"
+commands:
+  - command: "bazel test //:env_test --test_output=all"
+    expect: success
+    description: "Runs the test. Its output shows the working directory, HOME, TEST_TMPDIR, XML_OUTPUT_FILE, and BAZEL_TEST values the wrapper prepared."
+  - command: "cat bazel-testlogs/env_test/test.log"
+    expect: success
+    description: "The first three lines of test.log come from test-setup.sh, not from the test."
+  - command: "bazel aquery 'mnemonic(\"TestRunner\", //:env_test)'"
+    expect: success
+    description: "The TestRunner action's command line executes test-setup.sh with ./env_test as its argument. Its inputs include test-setup.sh and generate-xml.sh."
+  - command: "bazel aquery 'mnemonic(\"TestRunner|Genrule\", //:all)' --shell_executable=/bin/sh"
+    expect: success
+    description: "With --shell_executable=/bin/sh, the genrule's command line switches to /bin/sh while the TestRunner action still executes test-setup.sh directly."
+  - command: "bazel run //:env_test"
+    expect: success
+    description: "bazel run on a test target also launches it through test-setup.sh. The HOME line is missing because bazel run passes your absolute HOME, which the wrapper keeps."
+  - command: "bazel test //:env_test --test_env=PATH=/nonexistent"
+    expect: error
+    description: "Intentional failure: with no Bash on PATH, the wrapper's `#!/usr/bin/env bash` line fails with exit 127 before env_test.sh starts, and Bazel's XML generator script fails the same way."
+bazel_version: "9.1.0"
