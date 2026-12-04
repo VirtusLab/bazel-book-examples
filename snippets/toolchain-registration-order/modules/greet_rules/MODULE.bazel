@@ -1,0 +1,3 @@
+module(name = "greet_rules", version = "1.0")
+
+# Defines the toolchain type and rules. Registers no toolchain itself.

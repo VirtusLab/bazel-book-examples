@@ -1,0 +1,17 @@
+INFO: ToolchainResolution: Performing resolution of @@greet_rules+//:greeter_type for target platform @@platforms//host:host
+      ToolchainResolution:   Toolchain //:greeter (resolves to //:greeter_impl) is compatible with target platform, searching for execution platforms:
+      ToolchainResolution:     Compatible execution platform //platforms:cli_second
+      ToolchainResolution:     Compatible execution platform //platforms:root_exec
+      ToolchainResolution:     Compatible execution platform @@first_direct_dep+//:exec
+      ToolchainResolution:     Compatible execution platform @@second_direct_dep+//:exec
+      ToolchainResolution:     Compatible execution platform @@nested_dep+//:exec
+      ToolchainResolution:     Compatible execution platform @@platforms//host:host
+      ToolchainResolution:   All execution platforms have been assigned a @@greet_rules+//:greeter_type toolchain, stopping
+      ToolchainResolution: Recap of selected @@greet_rules+//:greeter_type toolchains for target platform @@platforms//host:host:
+      ToolchainResolution:   Selected //:greeter_impl to run on execution platform //platforms:cli_second
+      ToolchainResolution:   Selected //:greeter_impl to run on execution platform //platforms:root_exec
+      ToolchainResolution:   Selected //:greeter_impl to run on execution platform @@first_direct_dep+//:exec
+      ToolchainResolution:   Selected //:greeter_impl to run on execution platform @@second_direct_dep+//:exec
+      ToolchainResolution:   Selected //:greeter_impl to run on execution platform @@nested_dep+//:exec
+      ToolchainResolution:   Selected //:greeter_impl to run on execution platform @@platforms//host:host
+INFO: ToolchainResolution: Target platform @@platforms//host:host: Selected execution platform //platforms:cli_second, type @@greet_rules+//:greeter_type -> toolchain //:greeter_impl

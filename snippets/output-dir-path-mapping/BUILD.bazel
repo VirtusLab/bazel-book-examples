@@ -1,0 +1,79 @@
+load(":defs.bzl", "board_flag", "copy", "for_board")
+
+board_flag(
+    name = "board",
+    build_setting_default = "none",
+)
+
+constraint_setting(name = "board_family")
+
+constraint_value(
+    name = "alpha",
+    constraint_setting = ":board_family",
+)
+
+constraint_value(
+    name = "beta",
+    constraint_setting = ":board_family",
+)
+
+platform(
+    name = "alpha_board",
+    constraint_values = [":alpha"],
+)
+
+platform(
+    name = "beta_board",
+    constraint_values = [":beta"],
+)
+
+platform(
+    name = "arm64_linux",
+    constraint_values = [
+        "@platforms//cpu:aarch64",
+        "@platforms//os:linux",
+    ],
+)
+
+genrule(
+    name = "gen",
+    outs = ["gen.txt"],
+    cmd = "echo payload > $@",
+)
+
+copy(
+    name = "mapped",
+    src = ":gen",
+    path_mapping = True,
+)
+
+copy(
+    name = "plain",
+    src = ":gen",
+)
+
+for_board(
+    name = "on_alpha",
+    board = "alpha",
+    deps = [":mapped", ":plain"],
+)
+
+for_board(
+    name = "on_beta",
+    board = "beta",
+    deps = [":mapped", ":plain"],
+)
+
+genrule(
+    name = "tool",
+    outs = ["tool.sh"],
+    cmd = "printf '#!/bin/sh\\necho made-by-tool\\n' > $@",
+    executable = True,
+)
+
+genrule(
+    name = "uses_tool",
+    outs = ["uses_tool.txt"],
+    cmd = "$(execpath :tool) > $@",
+    tools = [":tool"],
+)

@@ -1,0 +1,17 @@
+id: snippets/repository-disable-download-scope
+title: What --repository_disable_download Blocks
+description: >-
+  Shows that --repository_disable_download refuses only ctx.download cache
+  misses: registry files and a ctx.execute fetch still reach the network, a warm
+  local repository cache satisfies it, and with empty local caches it passes for
+  a reproducible repository only because the remote repo contents cache served it.
+refs:
+  - "6.9.1:InternalDependencyServices"
+  - "3.1.9:OfflineBuilds"
+commands:
+  - command: "python3 tools/probe_disable_download.py"
+    expect: success
+    description: >-
+      Runs seven builds in fresh output bases against a loopback fixture server and a
+      loopback HTTP remote cache, and checks which fetches the flag stopped.
+bazel_version: "9.3.3"

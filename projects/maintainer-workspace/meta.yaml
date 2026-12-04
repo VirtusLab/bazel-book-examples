@@ -16,6 +16,7 @@ refs:
   - "3.3.3:ConstraintValues"
   - "3.3.4:TargetCompatibility"
   - "3.3.5:PlatformsFlag"
+  - "3.5.7:AgentFeedbackLoops"
 languages:
   - java
   - shell

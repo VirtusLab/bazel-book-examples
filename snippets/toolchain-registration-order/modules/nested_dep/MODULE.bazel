@@ -1,0 +1,7 @@
+module(name = "nested_dep", version = "1.0")
+
+bazel_dep(name = "greet_rules", version = "1.0")
+
+register_toolchains("//:greeter")
+
+register_execution_platforms("//:exec")

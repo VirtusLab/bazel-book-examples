@@ -1,0 +1,11 @@
+module(name = "first_direct_dep", version = "1.0")
+
+bazel_dep(name = "greet_rules", version = "1.0")
+
+# Only this module depends on nested_dep, so nested_dep sits two levels below
+# the root in the module graph.
+bazel_dep(name = "nested_dep", version = "1.0")
+
+register_toolchains("//:greeter")
+
+register_execution_platforms("//:exec")

@@ -1,0 +1,9 @@
+# Not in //firmware, but "//firmware" is a string prefix of "//firmware_extras".
+load("//:defs.bzl", "probe")
+load("//firmware:board.bzl", "BOARD_SELECT")
+
+probe(
+    name = "extra",
+    board_select = BOARD_SELECT,
+    visibility = ["//visibility:public"],
+)

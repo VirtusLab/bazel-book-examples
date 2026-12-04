@@ -1,0 +1,13 @@
+filegroup(
+    name = "downloaded",
+    srcs = ["@via_download//:payload.txt"],
+)
+
+filegroup(
+    name = "executed",
+    srcs = ["@via_execute//:payload.txt"],
+)
+
+# A platform without constraints, so building the probe does not fetch the
+# @platforms module and the fixture repositories are the only downloads.
+platform(name = "bare_platform")

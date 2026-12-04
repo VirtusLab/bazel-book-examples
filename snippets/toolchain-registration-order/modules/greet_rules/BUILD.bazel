@@ -1,0 +1,4 @@
+toolchain_type(
+    name = "greeter_type",
+    visibility = ["//visibility:public"],
+)

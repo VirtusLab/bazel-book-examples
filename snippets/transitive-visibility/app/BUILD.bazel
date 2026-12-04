@@ -1,0 +1,5 @@
+# Never names //third_party/crypto, but reaches it through //security:signing.
+filegroup(
+    name = "server",
+    srcs = ["//security:signing"],
+)

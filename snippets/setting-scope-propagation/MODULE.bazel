@@ -1,0 +1,5 @@
+module(name = "setting_scope_propagation")
+
+# 1.9.1 and later declare scope = "target" as the attribute default. Bazel 9
+# ignores that default, but Bazel 10 honors it (see README.md).
+bazel_dep(name = "bazel_skylib", version = "1.9.2")

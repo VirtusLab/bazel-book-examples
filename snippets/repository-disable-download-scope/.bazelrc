@@ -1,0 +1,4 @@
+# A constraint-free platform keeps @platforms out of the build, so the
+# fixture repositories are the only repository-rule downloads.
+common --host_platform=//:bare_platform
+common --platforms=//:bare_platform

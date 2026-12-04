@@ -1,0 +1,31 @@
+id: snippets/setting-scope-propagation
+title: Setting Scope Across Dependency and Exec Edges
+description: >-
+  A rule transition sets five board settings to "alpha" on a firmware image.
+  A probe rule writes one report row per configured target below it, showing
+  what each target saw. On Bazel 9.3.3 the table shows that scope = "project"
+  resets outside the PROJECT.scl project_directories but keeps the value for
+  in-project exec tools, that a reset restores the command-line baseline,
+  that the setting's own package must be listed or every reader sees the
+  default, and that project_directories match as string prefixes. It also
+  compares scope = "target", "universal", and no scope across ordinary and
+  exec edges, with and without the Bazel 10 exec flag.
+refs:
+  - "4.7.4:TransitionGotchas"
+  - "3.2.7:ProjectSpecifications"
+  - "4.7.1:BuildSettingsForRuleAuthors"
+  - "M4.11:Bazel10UpgradePitfalls"
+commands:
+  - command: "bazel build //firmware:image && diff -u expected/default.report bazel-bin/firmware/image.report"
+    expect: success
+    description: "The main table (run `cat bazel-bin/firmware/image.report` to see it). Project scope: //libs:logging and //tools:gen see 'none', in-project //firmware:codegen keeps 'alpha' in exec, //firmware_extras keeps it through the string-prefix match, and //unlisted:board is 'none' everywhere because its package is not in its project. Target scope resets only in exec rows. Universal and unscoped keep 'alpha' everywhere."
+  - command: "bazel build //firmware:image --//boards:board=beta --//boards:board_target=beta && diff -u expected/command_line_beta.report bazel-bin/firmware/image.report"
+    expect: success
+    description: "Command-line values become the baseline: outside the project the project-scoped board resets to 'beta', not 'none'. The target-scoped setting still resets to its default 'none' in exec rows."
+  - command: "bazel build //firmware:image --incompatible_exclude_starlark_flags_from_exec_config && diff -u expected/exclude_from_exec.report bazel-bin/firmware/image.report"
+    expect: success
+    description: "Previews the Bazel 10 default on 9.3.3: only the unscoped column changes, to 'none' in both exec rows."
+  - command: "bazel build //firmware:image --incompatible_exclude_starlark_flags_from_exec_config --experimental_propagate_custom_flag=//boards:board_unscoped && diff -u expected/propagate_custom_flag.report bazel-bin/firmware/image.report"
+    expect: success
+    description: "On 9.3.3, naming the unscoped setting in --experimental_propagate_custom_flag brings 'alpha' back into exec rows. README.md explains why this no longer works for bazel_skylib 1.9.1+ flags on Bazel 10.0.0rc4."
+bazel_version: "9.3.3"

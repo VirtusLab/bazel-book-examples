@@ -1,0 +1,27 @@
+load("@greet_rules//:defs.bzl", "greeter_toolchain", "offer_flag", "show_greeter")
+
+# The consumer. bazel-bin/show.txt names the module whose toolchain won.
+show_greeter(name = "show")
+
+# --//:offer=false withdraws the root's toolchain and execution platform.
+offer_flag(
+    name = "offer",
+    build_setting_default = True,
+)
+
+config_setting(
+    name = "offered",
+    flag_values = {":offer": "true"},
+)
+
+greeter_toolchain(
+    name = "greeter_impl",
+    provider = "root module",
+)
+
+toolchain(
+    name = "greeter",
+    target_settings = [":offered"],
+    toolchain = ":greeter_impl",
+    toolchain_type = "@greet_rules//:greeter_type",
+)

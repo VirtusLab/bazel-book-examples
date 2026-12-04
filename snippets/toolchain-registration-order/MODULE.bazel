@@ -1,0 +1,34 @@
+module(name = "toolchain_registration_order")
+
+# Module graph, breadth-first from the root:
+#   level 0: toolchain_registration_order (this module)
+#   level 1: greet_rules, first_direct_dep, second_direct_dep
+#   level 2: nested_dep (a dependency of first_direct_dep only)
+bazel_dep(name = "greet_rules", version = "1.0")
+bazel_dep(name = "first_direct_dep", version = "1.0")
+bazel_dep(name = "second_direct_dep", version = "1.0")
+
+register_toolchains("//:greeter")
+
+register_execution_platforms("//platforms:root_exec")
+
+local_path_override(
+    module_name = "greet_rules",
+    path = "modules/greet_rules",
+)
+
+local_path_override(
+    module_name = "first_direct_dep",
+    path = "modules/first_direct_dep",
+)
+
+local_path_override(
+    module_name = "second_direct_dep",
+    path = "modules/second_direct_dep",
+)
+
+# Overrides are root-only, so the root also points nested_dep at its directory.
+local_path_override(
+    module_name = "nested_dep",
+    path = "modules/nested_dep",
+)

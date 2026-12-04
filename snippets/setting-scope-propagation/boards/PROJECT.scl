@@ -1,0 +1,11 @@
+load("//:project_proto.scl", "project_pb2")
+
+# Where //boards:board keeps a transitioned value. List the setting's own
+# package too: the setting target and the config_settings above are targets in
+# //boards, and they would otherwise read the reset value.
+project = project_pb2.Project.create(
+    project_directories = [
+        "//boards",
+        "//firmware",
+    ],
+)

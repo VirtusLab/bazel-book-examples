@@ -1,0 +1,31 @@
+load("@greet_rules//:defs.bzl", "greeter_toolchain", "offer_flag")
+
+# --@second_direct_dep//:offer=false withdraws both registrations below.
+offer_flag(
+    name = "offer",
+    build_setting_default = True,
+)
+
+config_setting(
+    name = "offered",
+    flag_values = {":offer": "true"},
+)
+
+greeter_toolchain(
+    name = "greeter_impl",
+    provider = "second_direct_dep",
+)
+
+toolchain(
+    name = "greeter",
+    target_settings = [":offered"],
+    toolchain = ":greeter_impl",
+    toolchain_type = "@greet_rules//:greeter_type",
+    visibility = ["//visibility:public"],
+)
+
+platform(
+    name = "exec",
+    required_settings = [":offered"],
+    visibility = ["//visibility:public"],
+)

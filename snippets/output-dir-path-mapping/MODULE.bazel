@@ -1,0 +1,3 @@
+module(name = "output_dir_path_mapping")
+
+bazel_dep(name = "platforms", version = "1.0.0")

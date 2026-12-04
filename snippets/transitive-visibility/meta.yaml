@@ -1,0 +1,20 @@
+id: snippets/transitive-visibility
+title: Transitive Visibility Error
+description: >-
+  A package restricts every target that reaches it, directly or indirectly,
+  with package(transitive_visibility = ...). An app that uses an approved,
+  public wrapper builds by default and fails once enforcement is enabled.
+refs:
+  - "0.2.4:Visibility"
+  - "H.5.2:DependencyBoundaries"
+commands:
+  - command: "bazel build //app:server"
+    expect: success
+    description: "Enforcement is off by default; every direct edge passes ordinary visibility"
+  - command: "bazel build --experimental_enforce_transitive_visibility //security:signing"
+    expect: success
+    description: "//security is in the crypto package's approved_users group"
+  - command: "bazel build --experimental_enforce_transitive_visibility //app:server"
+    expect: error
+    description: "//app reaches //third_party/crypto:core through //security:signing and is not approved"
+bazel_version: "9.1.0"

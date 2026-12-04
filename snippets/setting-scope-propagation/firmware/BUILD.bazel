@@ -1,0 +1,29 @@
+load("//:defs.bzl", "board_image", "probe")
+load("//firmware:board.bzl", "BOARD_SELECT")
+
+# Entry point: the rule transition sets every board setting to "alpha".
+board_image(
+    name = "image",
+    board_select = BOARD_SELECT,
+    deps = [":app"],
+)
+
+probe(
+    name = "app",
+    board_select = BOARD_SELECT,
+    # //libs leaves the project. //firmware_extras only shares a name prefix.
+    deps = [
+        "//firmware_extras:extra",
+        "//libs:logging",
+    ],
+    # Both tools are built in an exec configuration.
+    tools = [
+        ":codegen",
+        "//tools:gen",
+    ],
+)
+
+probe(
+    name = "codegen",
+    board_select = BOARD_SELECT,
+)

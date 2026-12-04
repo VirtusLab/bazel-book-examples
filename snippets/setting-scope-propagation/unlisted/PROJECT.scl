@@ -1,0 +1,8 @@
+load("//:project_proto.scl", "project_pb2")
+
+# Pitfall: //unlisted itself is missing, so every read of //unlisted:board goes
+# through a target outside the project and sees the default, even from
+# //firmware.
+project = project_pb2.Project.create(
+    project_directories = ["//firmware"],
+)

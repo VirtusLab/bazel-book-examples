@@ -1,0 +1,7 @@
+label                     config project select unlisted target universal unscoped
+//firmware:image          target alpha   alpha  none     alpha  alpha     alpha
+//firmware:app            target alpha   alpha  none     alpha  alpha     alpha
+//firmware_extras:extra   target alpha   alpha  none     alpha  alpha     alpha
+//libs:logging            target beta    beta   none     alpha  alpha     alpha
+//firmware:codegen        exec   alpha   alpha  none     none   alpha     alpha
+//tools:gen               exec   beta    beta   none     none   alpha     alpha

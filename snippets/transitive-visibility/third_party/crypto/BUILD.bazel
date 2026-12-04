@@ -1,0 +1,18 @@
+# Every target that reaches anything in this package, directly or through
+# other targets, must be in :approved_users.
+package(transitive_visibility = ":approved_users")
+
+package_group(
+    name = "approved_users",
+    packages = [
+        "//third_party/crypto/...",  # the package itself must be listed
+        "//security/...",
+    ],
+)
+
+# Ordinary visibility is public: any package may name this target directly.
+filegroup(
+    name = "core",
+    srcs = ["core.txt"],
+    visibility = ["//visibility:public"],
+)

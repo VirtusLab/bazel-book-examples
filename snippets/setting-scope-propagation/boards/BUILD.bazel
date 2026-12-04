@@ -1,0 +1,40 @@
+load("@bazel_skylib//rules:common_settings.bzl", "string_flag")
+
+package(default_visibility = ["//visibility:public"])
+
+# The setting under test. Its PROJECT.scl lists //firmware and this package.
+string_flag(
+    name = "board",
+    build_setting_default = "none",
+    scope = "project",
+)
+
+# The same value with the other scopes, for comparison.
+string_flag(
+    name = "board_target",
+    build_setting_default = "none",
+    scope = "target",
+)
+
+string_flag(
+    name = "board_universal",
+    build_setting_default = "none",
+    scope = "universal",
+)
+
+# No scope argument: the version-dependent case.
+string_flag(
+    name = "board_unscoped",
+    build_setting_default = "none",
+)
+
+# How real code usually consumes the board: select() over config_settings.
+config_setting(
+    name = "is_alpha",
+    flag_values = {":board": "alpha"},
+)
+
+config_setting(
+    name = "is_beta",
+    flag_values = {":board": "beta"},
+)

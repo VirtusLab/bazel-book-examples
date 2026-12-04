@@ -1,0 +1,16 @@
+id: snippets/output-dir-path-mapping
+title: Output Directory Names and Path Mapping
+description: >-
+  Prints the bazel-out/<mnemonic> directory for one target under --platforms
+  (including a platform with another CPU), under a Starlark transition, and for
+  an exec tool. Then shows that only an action with supports-path-mapping,
+  built with --experimental_output_paths=strip, keeps one action digest across
+  two transitioned configurations and is a disk cache hit in the second one.
+refs:
+  - "4.6.4:ExecTransition"
+  - "6.2.2:RemoteCacheKeys"
+commands:
+  - command: "python3 tools/verify_output_paths.py"
+    expect: success
+    description: "Prints and asserts the output directories, the zero-action --platforms rebuild, and the path-mapped disk cache hit with flag-off, no-opt-in, and unmapped-genrule controls."
+bazel_version: "9.1.0"

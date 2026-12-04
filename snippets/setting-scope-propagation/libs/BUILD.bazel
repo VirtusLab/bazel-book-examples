@@ -1,0 +1,9 @@
+# Outside the project: //boards:PROJECT.scl lists only //boards and //firmware.
+load("//:defs.bzl", "probe")
+load("//firmware:board.bzl", "BOARD_SELECT")
+
+probe(
+    name = "logging",
+    board_select = BOARD_SELECT,
+    visibility = ["//visibility:public"],
+)

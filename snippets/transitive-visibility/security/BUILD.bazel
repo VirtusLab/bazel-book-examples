@@ -1,0 +1,6 @@
+# An approved wrapper. It is public, so ordinary visibility lets anyone use it.
+filegroup(
+    name = "signing",
+    srcs = ["//third_party/crypto:core"],
+    visibility = ["//visibility:public"],
+)

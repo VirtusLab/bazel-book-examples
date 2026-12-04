@@ -1,0 +1,13 @@
+# None of these platforms has constraints, so the greeter toolchains (which
+# declare none either) can run on all of them. Only order decides.
+
+# Registered by the root MODULE.bazel. Withdrawn by --//:offer=false.
+platform(
+    name = "root_exec",
+    required_settings = ["//:offered"],
+)
+
+# Not registered anywhere. Pass them with --extra_execution_platforms.
+platform(name = "cli_first")
+
+platform(name = "cli_second")

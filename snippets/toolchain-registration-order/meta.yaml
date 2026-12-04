@@ -1,0 +1,29 @@
+id: snippets/toolchain-registration-order
+title: Toolchain and Execution Platform Registration Order
+description: >-
+  A root module and three dependency modules each register a toolchain of the
+  same type and an execution platform. --toolchain_resolution_debug shows the
+  order Bazel 9.3.3 assembles: root first, then dependency modules breadth-first
+  in bazel_dep order, then the host platform; --extra_toolchains ahead of all
+  of it with the last entry winning; --extra_execution_platforms ahead of all
+  of it in written order, with a repeated flag replacing the earlier list.
+refs:
+  - "4.6.3:ToolchainResolution"
+  - "5.6.4:ToolchainResolutionDebug"
+commands:
+  - command: "bazel build //:show --toolchain_resolution_debug=greeter_type 2>&1 | grep 'ToolchainResolution:' | grep -v 'Rejected execution platform' | diff -u expected/default.txt -"
+    expect: success
+    description: "Everything offered: the root's toolchain and root_exec win. The 'Compatible execution platform' lines list the execution platforms in order: root, first_direct_dep, second_direct_dep, nested_dep, then the host."
+  - command: "bazel build //:show --toolchain_resolution_debug=greeter_type --//:offer=false --@first_direct_dep//:offer=false 2>&1 | grep 'ToolchainResolution:' | grep -v 'Rejected execution platform' | diff -u expected/withdraw_root_and_first.txt - && grep -qx 'greeter toolchain from: second_direct_dep' bazel-bin/show.txt"
+    expect: success
+    description: "With the root and first_direct_dep withdrawn, second_direct_dep (a direct dependency) wins both lists over nested_dep (a dependency of first_direct_dep). A depth-first walk would have picked nested_dep."
+  - command: "bazel build //:show --toolchain_resolution_debug=greeter_type --extra_toolchains=@first_direct_dep//:greeter --extra_toolchains=@second_direct_dep//:greeter 2>&1 | grep 'ToolchainResolution:' | grep -v 'Rejected execution platform' | diff -u expected/extra_toolchains.txt -"
+    expect: success
+    description: "--extra_toolchains outranks the root registration, and of two repeated flags the last one (second_direct_dep) wins."
+  - command: "bazel build //:show --toolchain_resolution_debug=greeter_type --extra_execution_platforms=//platforms:cli_second,//platforms:cli_first 2>&1 | grep 'ToolchainResolution:' | grep -v 'Rejected execution platform' | diff -u expected/extra_platforms_list.txt -"
+    expect: success
+    description: "--extra_execution_platforms keeps the written order and precedes every registered platform, so the first entry (cli_second) is selected."
+  - command: "bazel build //:show --toolchain_resolution_debug=greeter_type --extra_execution_platforms=//platforms:cli_first --extra_execution_platforms=//platforms:cli_second 2>&1 | grep 'ToolchainResolution:' | grep -v 'Rejected execution platform' | diff -u expected/extra_platforms_repeated.txt -"
+    expect: success
+    description: "A repeated --extra_execution_platforms replaces the earlier value: cli_first is absent from the candidate list."
+bazel_version: "9.3.3"

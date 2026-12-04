@@ -1,0 +1,11 @@
+module(name = "repository_disable_download_scope")
+
+# Two repositories fetch the same bytes from a loopback server started by
+# tools/probe_disable_download.py. Only the fetch mechanism differs.
+probe_download = use_repo_rule("//:probe_repos.bzl", "probe_download")
+
+probe_execute = use_repo_rule("//:probe_repos.bzl", "probe_execute")
+
+probe_download(name = "via_download")
+
+probe_execute(name = "via_execute")
