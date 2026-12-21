@@ -8,7 +8,7 @@ refs:
   - "3.1.6:BCRInfrastructure"
   - "3.1.8:RegistryStructure"
   - "3.1.9:OfflineBuilds"
-  - "6.9.3:AutomatedDependencyUpdates"
+  - "6.10.3:AutomatedDependencyUpdates"
 commands:
   - command: "bazel mod graph --registry=file://$PWD/registry --registry=https://bcr.bazel.build"
     expect: success

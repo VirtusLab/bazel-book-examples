@@ -106,7 +106,7 @@ Use this repo in passes instead of reading every advanced feature at once:
   manifests, and runtime files. `link_objects` is built as a `postorder` depset
   in `glyph/internal/rules.bzl` so the flattened list is a valid link order
   (dependencies before dependents) — the one place the ruleset needs a specific
-  depset order, exactly the criterion in 4.1.5.
+  depset order, exactly the criterion in 4.14.1.
 - Read `glyph/internal/rules.bzl` for rule implementations, `deps` vs `exports`,
   `data` propagation through runfiles, `ctx.actions.args()`, output groups, a
   real `_validation` action, execution groups, `provides = [GlyphInfo]` (so the
@@ -179,7 +179,7 @@ Use this repo in passes instead of reading every advanced feature at once:
 - Read `examples/errors/` for targets that intentionally trip the compile and
   `_validation` gates. They are tagged `manual` (so `//...` stays green); build
   one by name to see the exact failure Bazel prints.
-- Read `tests/analysis/` for the three analysis-test shapes from 4.5.1 —
+- Read `tests/analysis/` for the three analysis-test shapes from 4.5.2 —
   provider contract, action shape (mnemonics plus "the `_validation` output
   never leaks into `DefaultInfo`"), and an `expect_failure` diagnostic test —
   bundled under the `//tests/analysis:glyph_analysis_test` suite. Read
@@ -207,7 +207,7 @@ examples drift together instead of becoming separate stories.
   `DefaultInfo`, and `OutputGroupInfo` form the custom-rule core.
 - `4.4`: `deps`, `exports`, `data`, runfiles, `RunEnvironmentInfo`, mnemonics,
   progress messages, and validation actions show the production rule surface.
-- `4.4.4`: the `GlyphCompile` action declares `supports-workers` /
+- `4.4.5`: the `GlyphCompile` action declares `supports-workers` /
   `requires-worker-protocol: proto` and routes its arguments through an
   `@flagfile`, backed by the `//glyph/worker:worker` adapter (see the
   persistent-worker entry under "Paths Through The Repo" for how it works). It

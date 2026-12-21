@@ -6,7 +6,7 @@ description: >-
   local repository cache satisfies it, and with empty local caches it passes for
   a reproducible repository only because the remote repo contents cache served it.
 refs:
-  - "6.9.1:InternalDependencyServices"
+  - "6.10.1:InternalDependencyServices"
   - "3.1.9:OfflineBuilds"
 commands:
   - command: "python3 tools/probe_disable_download.py"

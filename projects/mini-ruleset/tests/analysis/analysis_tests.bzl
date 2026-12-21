@@ -1,6 +1,6 @@
 """Analysis-phase tests for the public Glyph rule contract.
 
-4.5.1 teaches three shapes of analysis test; this suite ships one of each:
+4.5.2 teaches three shapes of analysis test; this suite ships one of each:
   * a provider-contract test (what GlyphInfo carries),
   * an action-shape test (which actions the rule declares, and that the
     validation output stays out of the default files), and

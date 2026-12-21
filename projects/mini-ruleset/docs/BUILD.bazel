@@ -8,7 +8,7 @@ load("@stardoc//stardoc:stardoc.bzl", "stardoc")
 # against a checked-in golden (glyph_api.md) by the diff_test below, which is
 # what makes "docs drift shows up as a test failure" literally true: change a
 # doc string without regenerating and `bazel test //docs/...` goes red. This is
-# the stardoc_with_diff_test pattern from 4.5.4, written out explicitly.
+# the stardoc_with_diff_test pattern from 4.5.5, written out explicitly.
 stardoc(
     name = "glyph_api_docs",
     out = "glyph_api_generated.md",
@@ -29,7 +29,7 @@ diff_test(
 
 # The refresh half of the pattern: copy freshly generated docs over the golden.
 # `bazel run` sets BUILD_WORKSPACE_DIRECTORY, so this writes back into the source
-# tree. Keeping the refresh a single obvious command is exactly what 4.5.4 asks
+# tree. Keeping the refresh a single obvious command is exactly what 4.5.5 asks
 # for so documentation never becomes the slowest part of a contribution.
 sh_binary(
     name = "update_glyph_api_docs",

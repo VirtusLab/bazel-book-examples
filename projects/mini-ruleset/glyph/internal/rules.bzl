@@ -30,7 +30,7 @@ def _link_objects(deps):
     # postorder: dependencies come before the targets that depend on them, so
     # the flattened list is a valid link order (a leaf library precedes the
     # module that links it). The order is only meaningful because a real linker
-    # consumes it; that is exactly when 4.1.5 says to pick one. The order must be
+    # consumes it; that is exactly when 4.14.1 says to pick one. The order must be
     # consistent with the link_objects field below, which also declares
     # postorder — mismatched orders cannot be merged.
     return depset(transitive = [dep[GlyphInfo].link_objects for dep in deps], order = "postorder")
