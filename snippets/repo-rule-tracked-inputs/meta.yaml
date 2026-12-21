@@ -1,0 +1,26 @@
+id: snippets/repo-rule-tracked-inputs
+title: Tracked and Untracked Repository Rule Inputs
+description: >-
+  A repository rule reads two environment variables and two marker files, one
+  of each through a tracked API (getenv, watch) and one through an untracked
+  read (os.environ, path.exists). Changing the untracked input leaves the
+  fetched repository stale until a tracked input refetches it.
+refs:
+  - "4.9.4:RepositoryRuleAPI"
+  - "4.9.6:GetenvPitfall"
+  - "4.9.7:WatchDependencies"
+commands:
+  - command: "python3 check.py"
+    expect: success
+    require_binaries: [python3]
+    description: "Changes each input in turn and asserts which changes refetch the repository and which leave it stale."
+  - command: "bazel mod show_repo @probe"
+    expect: success
+    description: "Prints the repository rule call that defines @probe, including its canonical name."
+  - command: "bazel query @probe//:values.txt --output=location"
+    expect: success
+    description: "Prints where the generated file lives under the output base."
+  - command: "bazel fetch --force --repo=@probe"
+    expect: success
+    description: "Reruns only the @probe repository rule even though no tracked input changed."
+bazel_version: "9.0.0"

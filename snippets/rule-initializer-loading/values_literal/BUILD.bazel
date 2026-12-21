@@ -1,0 +1,11 @@
+load("//rules:defs.bzl", "valued_mode")
+
+valued_mode(
+    name = "good",
+    mode = "safe",
+)
+
+valued_mode(
+    name = "bad_literal",
+    mode = "turbo",
+)

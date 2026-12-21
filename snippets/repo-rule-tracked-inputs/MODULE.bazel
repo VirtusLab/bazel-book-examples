@@ -1,0 +1,5 @@
+module(name = "repo_rule_tracked_inputs")
+
+host_probe = use_repo_rule("//:probe.bzl", "host_probe")
+
+host_probe(name = "probe")

@@ -2,7 +2,8 @@ id: snippets/experimental-rule-apis
 title: Experimental Rule API Probes
 description: >-
   Runs the smallest isolated Bazel 9.1.0 probes for map_directory(), a subrule
-  with a private executable, and shadowed_action using a test-only Action handle.
+  with a private executable, and shadowed_action using either a test-only Action
+  handle or an aspect that reads target.actions.
   Error cases under errors/ pin the subrule contract: the API flag, the missing
   exec_group parameter, automatic exec groups for a subrule that reads its
   toolchain, and the export requirement.
@@ -20,6 +21,9 @@ commands:
   - command: "bazel build //:shadowed_action_probe"
     expect: success
     description: "Uses a test-only Action handle so the sidecar inherits an input and environment."
+  - command: "bazel build //:aspect_shadow_target --aspects=//:shadowed_aspect.bzl%sidecar_aspect --output_groups=sidecar"
+    expect: success
+    description: "An aspect picks the visited rule's action from target.actions and shadows it, so its sidecar inherits the input and environment."
   - command: "bazel build --noexperimental_rule_extension_api //:subrule_copy"
     expect: error
     description: "With the API flag off, calling a subrule fails with 'Non-allowlisted attempt to use subrules.'"

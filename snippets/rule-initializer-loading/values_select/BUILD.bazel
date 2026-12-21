@@ -1,0 +1,21 @@
+load("//rules:defs.bzl", "valued_mode")
+
+config_setting(
+    name = "fast_build",
+    values = {"compilation_mode": "opt"},
+)
+
+valued_mode(
+    name = "good",
+    mode = "safe",
+)
+
+# The default branch is valid. The opt branch is not, and it is never chosen
+# in a default build.
+valued_mode(
+    name = "bad_branch",
+    mode = select({
+        ":fast_build": "turbo",
+        "//conditions:default": "safe",
+    }),
+)

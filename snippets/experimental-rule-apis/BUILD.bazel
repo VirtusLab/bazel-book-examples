@@ -1,5 +1,6 @@
 load(":map_directory.bzl", "mapped_files")
 load(":shadowed_action.bzl", "shadowed_action_probe")
+load(":shadowed_aspect.bzl", "emit_rule")
 load(":subrule.bzl", "subrule_copy")
 
 genrule(
@@ -18,5 +19,10 @@ subrule_copy(
 
 shadowed_action_probe(
     name = "shadowed_action_probe",
+    src = "input.txt",
+)
+
+emit_rule(
+    name = "aspect_shadow_target",
     src = "input.txt",
 )

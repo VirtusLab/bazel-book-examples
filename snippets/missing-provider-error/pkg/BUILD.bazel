@@ -1,0 +1,22 @@
+load("//lib:library.bzl", "consumer_rule", "library")
+
+library(
+    name = "lib",
+    hdrs = ["lib.h"],
+)
+
+consumer_rule(
+    name = "good_consumer",
+    deps = [":lib"],
+)
+
+filegroup(
+    name = "plain_files",
+    srcs = ["note.txt"],
+)
+
+# Passes a file-only target where the consumer requires LibraryInfo.
+consumer_rule(
+    name = "broken_consumer",
+    deps = [":plain_files"],
+)

@@ -1,0 +1,6 @@
+genrule(
+    name = "report",
+    srcs = ["@probe//:values.txt"],
+    outs = ["report.txt"],
+    cmd = "cp $< $@",
+)

@@ -1,0 +1,20 @@
+id: snippets/missing-provider-error
+title: Missing Mandatory Provider on a Dependency Attribute
+description: >-
+  Pins the analysis error Bazel 9.4.0 reports when a rule's deps attribute
+  requires a custom provider with providers = [LibraryInfo] and a target passes
+  a filegroup that does not return it. The same consumer builds with a library
+  target that returns LibraryInfo.
+refs:
+  - "4.2.7:CustomProviders"
+commands:
+  - command: "bazel build //pkg:good_consumer"
+    expect: success
+    description: "The consumer reads LibraryInfo.archives from a library target."
+  - command: "bazel build //pkg:broken_consumer"
+    expect: error
+    description: "Analysis fails with \"in deps attribute of consumer_rule rule //pkg:broken_consumer: '//pkg:plain_files' does not have mandatory providers: 'LibraryInfo'\"."
+  - command: "bash tools/assert_missing_provider.sh"
+    expect: success
+    description: "Runs both builds and checks the error text."
+bazel_version: "9.4.0"

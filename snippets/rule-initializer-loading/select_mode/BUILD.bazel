@@ -1,0 +1,25 @@
+load("//rules:defs.bzl", "checked_mode")
+
+config_setting(
+    name = "fast_build",
+    values = {"compilation_mode": "opt"},
+)
+
+checked_mode(
+    name = "before",
+    mode = "safe",
+)
+
+# Every branch is valid, but the initializer sees the select() itself.
+checked_mode(
+    name = "selected",
+    mode = select({
+        ":fast_build": "fast",
+        "//conditions:default": "safe",
+    }),
+)
+
+checked_mode(
+    name = "after",
+    mode = "safe",
+)

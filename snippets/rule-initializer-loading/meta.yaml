@@ -1,0 +1,33 @@
+id: snippets/rule-initializer-loading
+title: Loading-Time Attribute Checks With initializer and values
+description: >-
+  Pins what a rule initializer and attr.string(values = ...) see and reject
+  while a BUILD file loads, on Bazel 9.4.0. Bazel type-checks an attribute
+  before it calls the initializer. The initializer receives a select()
+  unresolved, so a membership check rejects a select() whose branches are all
+  valid. A failed initializer fails the whole package, and query --keep_going
+  returns only the targets declared before the failing call. values rejects a
+  bad literal during loading and checks every select() branch.
+refs:
+  - "4.2.4:ErrorHandling"
+  - "4.12.2:CtxSuper"
+commands:
+  - command: "bazel query //types:all"
+    expect: error
+    description: "count = \"three\" on attr.int() fails with \"expected value of type 'int' for attribute 'count'\". The rule's initializer always fails, and its message does not appear."
+  - command: "bazel query //select_mode:before"
+    expect: error
+    description: "The initializer reports type(mode) as select for //select_mode:selected and fails, so query on the valid neighbor //select_mode:before fails with the package."
+  - command: "bazel query --keep_going //select_mode:all"
+    expect: error
+    description: "Prints //select_mode:before and //select_mode:fast_build, declared before the failing call, but not //select_mode:after."
+  - command: "bazel query //values_literal:good"
+    expect: error
+    description: "mode = \"turbo\" on a neighbor fails loading with \"invalid value in 'mode' attribute: has to be one of 'safe' or 'fast' instead of 'turbo'\"."
+  - command: "bazel query //values_select:good"
+    expect: error
+    description: "A select() branch for opt sets mode = \"turbo\", and loading fails in a default build that would never choose it."
+  - command: "bash tools/assert_loading_checks.sh"
+    expect: success
+    description: "Runs the cases above and checks each output."
+bazel_version: "9.4.0"

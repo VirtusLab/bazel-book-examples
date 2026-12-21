@@ -1,0 +1,1 @@
+module(name = "rule_initializer_loading")

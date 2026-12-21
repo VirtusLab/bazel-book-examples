@@ -1,0 +1,7 @@
+load("//rules:defs.bzl", "init_probe")
+
+# Bazel rejects the attribute type before it calls the initializer.
+init_probe(
+    name = "bad_count",
+    count = "three",
+)
