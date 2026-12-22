@@ -105,8 +105,9 @@ Project enforcement counts those as user flags. As a result:
 - STRICT fails on every build, even with no user flags at all.
 
 The `bazel build //strict:mode` command in `meta.yaml` is `expect: error` on
-purpose. If it starts succeeding on a newer Bazel, the quirk is fixed and the
-article should be updated.
+purpose. It still fails on 9.4.0 and on 10.0.0rc4, where `rules_android` adds
+more aliases. If it starts succeeding on a newer Bazel, the quirk is fixed and
+the article should be updated.
 
 ## Run it
 

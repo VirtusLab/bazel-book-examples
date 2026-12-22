@@ -1,0 +1,20 @@
+id: snippets/rlocationpath-args-env
+title: Runfile Paths In args And env
+description: >-
+  A custom executable rule and test rule take $(rlocationpath ...) in `args`,
+  which Bazel expands, and in their own `env` attribute, which the rule expands
+  with ctx.expand_location and returns through RunEnvironmentInfo. A third
+  target fails because `args` names a file that is missing from `data`.
+refs:
+  - "4.2.6:ExecutableTestRules"
+commands:
+  - command: "bazel run //app:show_config"
+    expect: success
+    description: "Prints the runfiles path received through args and env, then reads the file through the runfiles library"
+  - command: "bazel test //app:show_config_test"
+    expect: success
+    description: "Runs the same script as a test, with the same args and env"
+  - command: "bazel build //app:missing_data"
+    expect: error
+    description: "Fails analysis because the label in args is not a declared prerequisite"
+bazel_version: "9.4.0"

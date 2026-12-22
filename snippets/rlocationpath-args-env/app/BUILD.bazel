@@ -1,0 +1,25 @@
+load(":launch.bzl", "launch_binary", "launch_test")
+
+launch_binary(
+    name = "show_config",
+    src = "show_config.sh",
+    args = ["$(rlocationpath :config.txt)"],
+    data = [":config.txt"],
+    env = {"CONFIG": "$(rlocationpath :config.txt)"},
+)
+
+launch_test(
+    name = "show_config_test",
+    src = "show_config.sh",
+    args = ["$(rlocationpath :config.txt)"],
+    data = [":config.txt"],
+    env = {"CONFIG": "$(rlocationpath :config.txt)"},
+)
+
+# Fails analysis on purpose: `args` names a file that is not in `data`.
+launch_binary(
+    name = "missing_data",
+    src = "show_config.sh",
+    args = ["$(rlocationpath :config.txt)"],
+    tags = ["manual"],
+)
