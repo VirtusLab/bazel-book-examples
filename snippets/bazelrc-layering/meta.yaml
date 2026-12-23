@@ -12,7 +12,7 @@ refs:
 commands:
   - command: "bazel build --announce_rc --config=ci //app:app"
     expect: success
-    description: "Builds //app:app with --config=ci and prints the rc files Bazel loaded plus the options each contributed; the 'common' line and the build:ci/test:ci block are reported under the workspace .bazelrc."
+    description: "Builds //app:app with --config=ci and prints the rc files Bazel loaded plus the options each contributed; the 'common' line and the build:ci lines are reported with the path of the workspace .bazelrc."
   - command: "bazel --ignore_all_rc_files build //app:app"
     expect: success
     description: "Clean-room invocation that skips every rc file (system, workspace, home, BAZELRC, --bazelrc). --ignore_all_rc_files is a startup option, so it sits before the command. --config=ci is unavailable here because nothing defines it without the workspace .bazelrc."

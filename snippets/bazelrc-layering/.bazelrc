@@ -17,6 +17,6 @@ test:ci --test_output=errors
 
 # Personal overrides go in user.bazelrc, which is git-ignored. `try-import`
 # means the file is optional — the workspace .bazelrc is fully usable without
-# it, but if a developer copies user.bazelrc.example to user.bazelrc, those
-# lines win because import-position is "last imported, last applied".
+# it. If a developer copies user.bazelrc.example to user.bazelrc, those lines
+# win over earlier lines for the same command, because they come later.
 try-import %workspace%/user.bazelrc

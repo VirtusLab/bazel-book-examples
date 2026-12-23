@@ -18,23 +18,21 @@ named configs and platform overlays is exactly what this snippet strips out.
 - `tools/assert_announce_rc.sh` — captures `--announce_rc` output and
   asserts that the workspace `.bazelrc` path appears in it.
 
-## File-vs-line precedence
+## Which line wins
 
-Bazel applies two hierarchies at once: rc files have an order, and lines
-inside one file have a specificity order.
+The line for the more specific command wins. If both lines are for the same
+command, the later one wins, even when the lines are in different files.
 
 The file order is the system rc, the workspace `.bazelrc` next to the
 repository root marker, the home rc, paths from the `BAZELRC` env var, and
-files passed with repeated `--bazelrc=` startup flags. Later files override
-earlier ones, and explicit command-line flags override everything from rc
-files.
+files passed with repeated `--bazelrc=` startup flags. Explicit command-line
+flags override rc lines.
 
-Inside one file, line specificity matters. Each line starts with a scope
-such as `common`, `build`, `test`, or a named config like `build:ci`.
-`common` applies to every command that understands the flag. Command-scoped
-lines are more specific, and inheritance matters: `test` inherits from
-`build`, so a `test:ci` line for a flag only `bazel test` understands sits
-correctly under `test:ci` rather than `build:ci`.
+Each line starts with a command such as `common`, `build`, or `test`, or with a
+named config like `build:ci`. `common` applies to every command that
+understands the flag, and any `build` line beats it, even one from an earlier
+file. `test` inherits from `build`, and a `test` line beats a `build` line. A flag
+that only `bazel test` understands belongs under `test:ci`, not `build:ci`.
 
 The `.bazelrc` here intentionally uses both layers:
 
@@ -44,8 +42,9 @@ The `.bazelrc` here intentionally uses both layers:
   `build:ci --color=no`, `build:ci --curses=no` define the CI build
   posture. None of these apply until `--config=ci` is in effect — for
   example, `bazel build --config=ci //app:app` switches `--color` from
-  `yes` to `no` because the named-config line is more specific than the
-  unconditional `common` line, and a more-specific match wins.
+  `yes` to `no`. The options of a named config rank like the `--config` flag
+  that turns them on. Here that flag is on the command line, so they beat the
+  `common` line and every other rc line.
 - `test:ci --test_output=errors` is the test-only flag the CI named
   config adds.
 
@@ -62,21 +61,19 @@ ignored. That is exactly what makes it the right primitive for a personal
 overrides file: the workspace `.bazelrc` works for a fresh checkout where
 no `user.bazelrc` exists, and a developer who copies
 `user.bazelrc.example` to `user.bazelrc` adds their lines without
-committing the result. Imported files take effect at the import point, so
-anything inside the imported `user.bazelrc` overrides earlier lines in the
-workspace `.bazelrc` for the same flag.
+committing the result. Imported files take effect at the import point, so a
+`build` line in `user.bazelrc` overrides earlier `build` lines in the workspace
+`.bazelrc`. A `common` line there does not.
 
 ## What `--announce_rc` prints
 
 `bazel build --announce_rc --config=ci //app:app` is the diagnostic
-command for "where did this flag come from?". Bazel prints something like:
+command for "where did this flag come from?". The output has this shape:
 
 ```text
-INFO: Reading 'startup' options from /path/to/snippet/.bazelrc:
 INFO: Reading rc options for 'build' from /path/to/snippet/.bazelrc:
   Inherited 'common' options: --color=yes
-INFO: Reading rc options for 'build' from /path/to/snippet/.bazelrc:
-  'build' options: --keep_going --noshow_progress --color=no --curses=no (with --config=ci)
+INFO: Found applicable config definition build:ci in file /path/to/snippet/.bazelrc: --keep_going --noshow_progress --color=no --curses=no
 ```
 
 The exact wording shifts between Bazel versions, but the contract is

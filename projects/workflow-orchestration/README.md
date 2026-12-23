@@ -79,9 +79,9 @@ Two important properties:
 
 A pure shell wrapper: it runs `bazel query` to collect release-tagged
 labels, then hands those labels back to `bazel build`. There is no
-`//:all_release` collector target on purpose — the query keeps target
-selection cheap and avoids the whole-repo load that a synthetic collector
-target would force.
+`//:all_release` collector target on purpose. Someone would have to keep its
+dependency list up to date by hand, and anyone who builds it by accident would
+build every release artifact.
 
 ```bash
 ./tools/run_release_targets.sh

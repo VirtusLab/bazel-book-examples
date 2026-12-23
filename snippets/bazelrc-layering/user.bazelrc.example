@@ -1,6 +1,6 @@
 # Copy to user.bazelrc for local-only preferences. The workspace .bazelrc
 # uses `try-import %workspace%/user.bazelrc`, so this file is optional and
-# user.bazelrc itself is git-ignored. Anything set here overrides the
-# workspace defaults for the current developer only.
+# user.bazelrc itself is git-ignored. To override a workspace `build` line,
+# use a `build` line here. A `common` line is not enough.
 build --sandbox_debug
 build --verbose_failures

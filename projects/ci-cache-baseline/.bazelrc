@@ -17,7 +17,6 @@ test:ci --test_summary=short
 
 # Remote cache placeholders. Uncomment only after a real service and auth story
 # exist; the local example intentionally does not require a cache server.
-# build:ci --remote_cache=https://cache.example.com/bazel
+# build --remote_cache=https://cache.example.com/bazel
+# build --remote_upload_local_results=false
 # build:ci --remote_upload_local_results=true
-# build:developer-remote --remote_cache=https://cache.example.com/bazel
-# build:developer-remote --remote_upload_local_results=false

@@ -30,11 +30,11 @@ load(
 # files is visible at a glance.
 visibility("public")
 
-# Re-export under public names. Loading each symbol above under a `_`-prefixed
-# alias keeps the *imported* symbols private to this file (a plain `load()`
-# would itself re-export them), so this list is the exact public surface. There
-# is no Starlark equivalent of Python's `__all__`: a .bzl file exports every
-# top-level symbol whose name does not start with `_`, gated by visibility().
+# Re-export under public names. A plain `load()` does not re-export: a loaded
+# symbol is usable only inside this file. Each symbol gets a `_`-prefixed alias
+# above so that the public name is free for the assignment here. A .bzl file
+# exports the top-level names it assigns or defines, unless they start with `_`,
+# so this list is the exact public surface.
 GlyphInfo = _GlyphInfo
 glyph_app = _glyph_app
 glyph_binary = _glyph_binary

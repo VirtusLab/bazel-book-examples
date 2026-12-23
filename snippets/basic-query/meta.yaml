@@ -12,6 +12,9 @@ commands:
   - command: "bazel query //..."
     expect: success
     description: "Lists all rule targets in the snippet workspace"
+  - command: "bazel query 'deps(//app/data:repo)'"
+    expect: success
+    description: "Shows the closure of //app/data:repo, which leaves out its dependent //app:runner and the unrelated //service:menu"
   - command: "bazel query 'deps(//app:runner)'"
     expect: success
     description: "Shows the reachable closure of //app:runner, including files and an external repo label"

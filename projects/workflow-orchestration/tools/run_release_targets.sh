@@ -8,7 +8,7 @@
 # The whole script lives OUTSIDE the build graph: it does not appear as a
 # Bazel target, no rule depends on it, and its incrementality story is "rerun
 # the script". That is intentional. A collector target like //:all_release
-# would force whole-repo loading every time someone wanted the release set.
+# would need a hand-maintained list, and a stray build of it builds everything.
 
 set -euo pipefail
 
