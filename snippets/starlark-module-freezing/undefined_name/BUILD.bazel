@@ -1,0 +1,4 @@
+load(":defs.bzl", "binary_name")
+
+# Only the linux branch ever runs.
+filegroup(name = binary_name("tool", "linux"))

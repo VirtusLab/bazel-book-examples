@@ -1,0 +1,14 @@
+id: snippets/service-integration-test
+title: A Test With a Running Service
+description: >-
+  A task creates a database, a service reads it on a free port, and a test calls
+  the service. rules_itest starts and stops the processes for each test, so two
+  copies of the test can run at the same time and do not see each other's data.
+refs:
+  - "3.5.5:ServiceIntegrationTests"
+commands:
+  - command: "bazel test //..."
+    expect: success
+    hosts: [linux]
+    description: "Runs both copies of the test, each with its own service and database."
+bazel_version: "9.4.0"

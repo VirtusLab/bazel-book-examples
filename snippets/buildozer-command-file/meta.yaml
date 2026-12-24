@@ -6,7 +6,7 @@ description: >-
   package pseudo-target forms.
 refs:
   - "3.4.3:Buildozer"
-  - "3.4.5:UnusedDeps"
+  - "3.4.6:UnusedDeps"
 commands:
   - command: "bazel build //lib:core"
     expect: success

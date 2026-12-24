@@ -1,0 +1,6 @@
+# Allowed in a BUILD file, but a static error in a .bzl file.
+OS = "linux"
+
+OS = "macos"
+
+filegroup(name = "tools_" + OS)

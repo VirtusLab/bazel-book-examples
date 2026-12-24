@@ -1,0 +1,7 @@
+load(":defs.bzl", "normalize_os")
+
+# "linux" is already in the cache: the helper only reads.
+filegroup(name = "tools_" + normalize_os("linux"))
+
+# "osx" is new: the helper tries to write to the frozen cache.
+filegroup(name = "tools_" + normalize_os("osx"))

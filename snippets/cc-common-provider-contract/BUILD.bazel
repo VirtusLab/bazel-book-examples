@@ -1,0 +1,6 @@
+load(":cc_common_library.bzl", "cc_common_library")
+
+cc_common_library(
+    name = "answer",
+    src = "answer.cc",
+)

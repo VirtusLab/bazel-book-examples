@@ -8,7 +8,7 @@ description: >-
   two transitioned configurations and is a disk cache hit in the second one.
 refs:
   - "4.6.4:ExecTransition"
-  - "6.2.2:RemoteCacheKeys"
+  - "6.2.9:PathMapping"
 commands:
   - command: "python3 tools/verify_output_paths.py"
     expect: success

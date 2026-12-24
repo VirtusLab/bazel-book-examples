@@ -1,0 +1,3 @@
+load(":defs.bzl", "os_group")
+
+os_group(name = "linux_files")

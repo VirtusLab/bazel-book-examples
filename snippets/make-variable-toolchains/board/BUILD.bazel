@@ -1,0 +1,52 @@
+load("//rules:defs.bzl", "board_toolchain")
+
+constraint_setting(name = "board")
+
+constraint_value(
+    name = "devkit_board",
+    constraint_setting = ":board",
+)
+
+constraint_value(
+    name = "v2_board",
+    constraint_setting = ":board",
+)
+
+platform(
+    name = "devkit",
+    constraint_values = [":devkit_board"],
+)
+
+platform(
+    name = "v2",
+    constraint_values = [":v2_board"],
+)
+
+toolchain_type(
+    name = "toolchain_type",
+    visibility = ["//visibility:public"],
+)
+
+board_toolchain(
+    name = "devkit_impl",
+    flash_offset = "0x08000000",
+)
+
+board_toolchain(
+    name = "v2_impl",
+    flash_offset = "0x08010000",
+)
+
+toolchain(
+    name = "devkit_toolchain",
+    target_compatible_with = [":devkit_board"],
+    toolchain = ":devkit_impl",
+    toolchain_type = ":toolchain_type",
+)
+
+toolchain(
+    name = "v2_toolchain",
+    target_compatible_with = [":v2_board"],
+    toolchain = ":v2_impl",
+    toolchain_type = ":toolchain_type",
+)

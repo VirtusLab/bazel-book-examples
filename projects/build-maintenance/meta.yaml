@@ -9,8 +9,8 @@ refs:
   - "3.4.1:Genrule"
   - "3.4.2:Gazelle"
   - "3.4.3:Buildozer"
-  - "3.4.4:CodeQualityIntegration"
-  - "3.4.5:UnusedDeps"
+  - "3.4.4:CodeFormatting"
+  - "3.4.6:UnusedDeps"
 languages:
   - java
   - shell

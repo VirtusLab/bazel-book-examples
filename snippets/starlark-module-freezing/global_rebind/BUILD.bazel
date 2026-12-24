@@ -1,0 +1,6 @@
+load(":defs.bzl", "SUPPORTED_OSES")
+
+filegroup(
+    name = "supported",
+    tags = SUPPORTED_OSES,
+)

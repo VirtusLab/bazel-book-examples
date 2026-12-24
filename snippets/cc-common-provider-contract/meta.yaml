@@ -1,0 +1,13 @@
+id: snippets/cc-common-provider-contract
+title: cc_common Return and Provider Contract
+description: >-
+  Builds a custom C++ library whose helper registers compile and archive
+  actions with cc_common, then whose rule implementation packages the returned
+  contexts and outputs into CcInfo and DefaultInfo.
+refs:
+  - "4.2.10:CommonFunctions"
+commands:
+  - command: "bazel build //:answer"
+    expect: success
+    description: "Compiles one C++ source and creates a static library through cc_common"
+bazel_version: "9.1.0"

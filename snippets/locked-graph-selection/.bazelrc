@@ -1,0 +1,6 @@
+common --lockfile_mode=off
+common --enable_bzlmod
+common --symlink_prefix=/
+common --host_platform=//:fixed_exec
+common --extra_execution_platforms=//:fixed_exec
+common --jobs=2

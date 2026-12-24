@@ -1,0 +1,25 @@
+id: snippets/make-variable-toolchains
+title: Make-Variable Toolchains in a genrule
+description: >-
+  One genrule lists two kinds of labels in its `toolchains` attribute. A direct
+  `TemplateVariableInfo` target supplies `$(RELEASE_CHANNEL)` unchanged, while a
+  `toolchain_type` label is resolved for the target platform and supplies
+  `$(FLASH_OFFSET)` from the selected toolchain. With no matching toolchain the
+  type is skipped, so the build fails with "$(FLASH_OFFSET) not defined".
+refs:
+  - "4.6.8:MakeVariableToolchains"
+  - "3.4.1:Genrule"
+commands:
+  - command: "bazel build //:flash_config --platforms=//board:devkit && cat bazel-bin/flash.cfg"
+    expect: success
+    description: "Resolves the devkit toolchain and writes channel=stable offset=0x08000000."
+  - command: "bazel build //:flash_config --platforms=//board:v2 && cat bazel-bin/flash.cfg"
+    expect: success
+    description: "Same target, different target platform: resolves the v2 toolchain and writes offset=0x08010000."
+  - command: "bazel query --output=label_kind 'labels(toolchains, //:flash_config)'"
+    expect: success
+    description: "Shows which toolchains entries are toolchain_type targets and which are ordinary Make-variable targets."
+  - command: "bazel build //:flash_config"
+    expect: error
+    description: "On the host platform no board toolchain matches, so the type contributes no variables and analysis fails with $(FLASH_OFFSET) not defined."
+bazel_version: "9.1.0"

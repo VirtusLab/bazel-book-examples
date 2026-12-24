@@ -50,6 +50,8 @@ refs:
   - "4.11.2:Toolchainization"
   - "5.2.3:Aquery"
   - "6.3.3:RemoteExecutorMatching"
+  - "T1.2.1:ProtocToolchain"
+  - "T1.3.2:GeneratedCodeEditors"
 languages:
   - bazel
   - python

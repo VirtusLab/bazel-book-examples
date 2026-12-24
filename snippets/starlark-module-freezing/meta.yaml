@@ -1,0 +1,38 @@
+id: snippets/starlark-module-freezing
+title: Starlark Module Freezing and Static Name Resolution
+description: >-
+  Reproduces the common .bzl errors that follow from Starlark's module
+  evaluation model: mutating a frozen global cache or default argument from a
+  BUILD file, mutating a list from a dependency's provider during analysis,
+  reassigning a .bzl global, referencing an undefined name on a branch that
+  never runs, and calling a function before its def statement has run. The
+  fixed package shows the repairs, and build_rebind shows that BUILD files,
+  unlike .bzl files, allow top-level rebinding.
+refs:
+  - "4.14.5:ModuleEvaluationFreezing"
+commands:
+  - command: "bazel build //cache:all"
+    expect: error
+    description: "A cache miss makes normalize_os() write to a module-level dict that froze when cache/defs.bzl finished evaluating."
+  - command: "bazel build //default_arg:all"
+    expect: error
+    description: "os_group() appends to its default tags list, which froze together with the function."
+  - command: "bazel build //provider_list:everywhere"
+    expect: error
+    description: "os_bundle's implementation appends to a list from the dependency's provider, which froze when that dependency's analysis finished."
+  - command: "bazel build //global_rebind:all"
+    expect: error
+    description: "Static check: a .bzl global cannot be assigned twice, including with +=."
+  - command: "bazel build //undefined_name:all"
+    expect: error
+    description: "Static check: a misspelled name fails the .bzl file even though its branch never runs."
+  - command: "bazel build //use_before_def:all"
+    expect: error
+    description: "Runtime error during module initialization: the name resolves statically, but top-level code calls the function before its def statement has run."
+  - command: "bazel build //build_rebind:all"
+    expect: success
+    description: "A BUILD file may assign the same top-level name twice."
+  - command: "bazel build //fixed:all"
+    expect: success
+    description: "The repaired helpers, macro, global, and rule build together."
+bazel_version: "9.0.0"

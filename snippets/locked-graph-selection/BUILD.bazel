@@ -1,0 +1,24 @@
+load(":bundle.bzl", "bundle")
+
+package(default_visibility = ["//visibility:public"])
+
+exports_files(["teaching.lock.json"])
+
+constraint_setting(name = "color")
+constraint_value(name = "red_value", constraint_setting = ":color")
+constraint_value(name = "blue_value", constraint_setting = ":color")
+config_setting(name = "red", constraint_values = [":red_value"])
+config_setting(name = "blue", constraint_values = [":blue_value"])
+platform(name = "red_target", constraint_values = [":red_value"])
+platform(name = "blue_target", constraint_values = [":blue_value"])
+platform(name = "unsupported_target")
+
+constraint_setting(name = "runner")
+constraint_value(name = "local_runner", constraint_setting = ":runner")
+platform(name = "fixed_exec", constraint_values = [":local_runner"])
+
+bundle(
+    name = "selected",
+    srcs = ["@locked//:current", "@locked//:legacy"],
+    exec_compatible_with = [":local_runner"],
+)

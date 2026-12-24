@@ -1,0 +1,16 @@
+module(name = "upstream_build_file_homes")
+
+# Home 1: the BCR `libusb` module. Its BUILD file is an overlay file stored
+# in the registry entry modules/libusb/1.0.30/overlay/.
+bazel_dep(name = "libusb", version = "1.0.30")
+
+# Home 2: Pigweed's wrapper module. Its module extension downloads an upstream
+# libusb release and applies the wrapper's own libusb.BUILD template.
+bazel_dep(name = "rules_libusb", version = "0.1.0-rc2.bcr.1")
+
+libusb_ext = use_extension("@rules_libusb//:extensions.bzl", "libusb")
+libusb_ext.source_release(min_version = "1.0.27")
+
+# Both homes want the apparent name @libusb. Rename the wrapper's repository
+# so the two can be compared side by side in one graph.
+use_repo(libusb_ext, wrapped_libusb = "libusb")

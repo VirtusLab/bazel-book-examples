@@ -1,0 +1,15 @@
+id: snippets/locked-graph-selection
+title: Locked Graph to Configured Payloads
+description: >-
+  Translates a local teaching lock into checksum-verified version spokes and
+  stable hub labels. Checks fixed-execution-platform target selection and an
+  explicit unsupported-configuration failure without a registry or compiler.
+refs:
+  - "4.10.8:PackageManagerIntegration"
+commands:
+  - command: "python3 check.py"
+    expect: success
+    hosts: [linux]
+    require_binaries: [python3]
+    description: "Asserts generated identities, hashes, conditional edges, selected bytes, fixed exec platform, and the negative diagnostic."
+bazel_version: "9.0.0"

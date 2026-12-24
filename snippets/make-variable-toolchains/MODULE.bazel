@@ -1,0 +1,4 @@
+module(name = "make_variable_toolchains")
+
+# Makes the two board toolchains eligible for resolution.
+register_toolchains("//board:all")

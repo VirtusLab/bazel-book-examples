@@ -1,0 +1,11 @@
+load(":defs.bzl", "collected_files")
+
+collected_files(
+    name = "inputs",
+    srcs = ["hello.txt", "bye.txt"],
+)
+
+collected_files(
+    name = "bundle",
+    srcs = [":inputs"],
+)

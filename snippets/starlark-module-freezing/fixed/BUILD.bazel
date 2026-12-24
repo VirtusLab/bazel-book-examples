@@ -1,0 +1,25 @@
+load(":defs.bzl", "SUPPORTED_OSES", "normalize_os", "os_bundle", "os_group", "os_list")
+
+filegroup(name = "tools_" + normalize_os("linux"))
+
+filegroup(name = "tools_" + normalize_os("osx"))
+
+os_group(name = "linux_files")
+
+os_group(name = "macos_files")
+
+filegroup(
+    name = "supported",
+    tags = SUPPORTED_OSES,
+)
+
+os_list(
+    name = "desktop",
+    oses = ["linux", "macos"],
+)
+
+os_bundle(
+    name = "everywhere",
+    base = ":desktop",
+    extra_os = "windows",
+)

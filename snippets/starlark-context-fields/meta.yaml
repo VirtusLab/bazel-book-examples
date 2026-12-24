@@ -1,0 +1,19 @@
+id: snippets/starlark-context-fields
+title: Starlark Context Fields
+description: >-
+  Connects a rule's label_list declaration to ctx.attr.srcs dependency targets
+  and ctx.files.srcs artifacts. The bundle target has one direct dependency
+  that supplies two default files.
+refs:
+  - "4.14.3:StarlarkContextTypes"
+commands:
+  - command: "bazel build //:bundle"
+    expect: success
+    description: "Analyzes the two collected_files targets and forwards their source artifacts without registering an action."
+  - command: "bazel cquery //:bundle --output=files"
+    expect: success
+    description: "Lists hello.txt and bye.txt as the two default files supplied by bundle."
+  - command: "bazel cquery 'labels(srcs, //:bundle)' --output=starlark '--starlark:expr=str(target.label)'"
+    expect: success
+    description: "Lists inputs as bundle's only direct srcs dependency, even though it supplies two files."
+bazel_version: "9.0.0"

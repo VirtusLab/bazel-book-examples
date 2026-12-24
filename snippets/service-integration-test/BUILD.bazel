@@ -1,0 +1,59 @@
+load("@rules_itest//:itest.bzl", "itest_service", "itest_task", "port", "service_test")
+load("@rules_python//python:py_binary.bzl", "py_binary")
+load("@rules_python//python:py_test.bzl", "py_test")
+
+# Three ordinary programs. None of them knows that Bazel will combine them.
+py_binary(
+    name = "load_stock_bin",
+    srcs = ["load_stock.py"],
+    main = "load_stock.py",
+)
+
+py_binary(
+    name = "stock_server",
+    srcs = ["stock_server.py"],
+)
+
+py_test(
+    name = "sell_test_without_services",
+    srcs = ["sell_test.py"],
+    main = "sell_test.py",
+    # Without a server this test can only fail, so "bazel test //..." must not run it.
+    tags = ["manual"],
+)
+
+# Runs once and ends: it creates the database file and fills it.
+itest_task(
+    name = "load_stock",
+    args = ["$${TMPDIR}/stock.db"],
+    exe = ":load_stock_bin",
+)
+
+# Runs until the test is over. It starts after load_stock, on a free port.
+itest_service(
+    name = "stock",
+    args = [
+        "$${PORT}",
+        "$${TMPDIR}/stock.db",
+    ],
+    autoassign_port = True,
+    exe = ":stock_server",
+    http_health_check_address = "http://127.0.0.1:$${PORT}/ready",
+    deps = [":load_stock"],
+)
+
+# The target that people run: the test, with the service beside it.
+service_test(
+    name = "sell_test",
+    env = {"STOCK_URL": "http://127.0.0.1:" + port(":stock")},
+    services = [":stock"],
+    test = ":sell_test_without_services",
+)
+
+# The same test again. It would fail if both used one database.
+service_test(
+    name = "sell_test_again",
+    env = {"STOCK_URL": "http://127.0.0.1:" + port(":stock")},
+    services = [":stock"],
+    test = ":sell_test_without_services",
+)

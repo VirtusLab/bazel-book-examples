@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "description": "Local teaching data only. These are not third-party releases.",
+  "contexts": {
+    "legacy": "palette_v1",
+    "current": {"red": "palette_v1", "blue": "palette_v2"}
+  },
+  "nodes": [
+    {
+      "repo": "palette_v1",
+      "identity": "teaching-palette@1",
+      "file": "palette-v1.txt",
+      "sha256": "b578ef4782b8a79a26558b2b843cd2ae08dc56c3e3158fc04037568afcff65bd",
+      "blue_deps": []
+    },
+    {
+      "repo": "palette_v2",
+      "identity": "teaching-palette@2",
+      "file": "palette-v2.txt",
+      "sha256": "2e254c5696becceee841973ed4e9eeb13a61192162736fe382520348bc801722",
+      "blue_deps": ["blue_addon"]
+    },
+    {
+      "repo": "blue_addon",
+      "identity": "teaching-blue-addon@1",
+      "file": "blue-addon.txt",
+      "sha256": "d81168028fa73f9ec4bfabeef1c348cb705a3c00a9bbc2c8d064ea67664fa40a",
+      "blue_deps": []
+    }
+  ]
+}

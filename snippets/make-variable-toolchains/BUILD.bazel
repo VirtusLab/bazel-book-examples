@@ -1,0 +1,19 @@
+load("//rules:defs.bzl", "release_vars")
+
+release_vars(
+    name = "release_channel",
+    channel = "stable",
+)
+
+genrule(
+    name = "flash_config",
+    outs = ["flash.cfg"],
+    cmd = "echo 'channel=$(RELEASE_CHANNEL) offset=$(FLASH_OFFSET)' > $@",
+    toolchains = [
+        # Direct dependency: Bazel reads its TemplateVariableInfo as is.
+        ":release_channel",
+        # toolchain_type: Bazel resolves it for the target platform, then
+        # reads the selected implementation's TemplateVariableInfo.
+        "//board:toolchain_type",
+    ],
+)

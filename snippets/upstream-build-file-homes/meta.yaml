@@ -1,0 +1,23 @@
+id: snippets/upstream-build-file-homes
+title: Upstream BUILD File Homes
+description: >-
+  Puts the two shared homes for libusb's BUILD files in one module graph: the
+  BCR libusb module, whose BUILD file is a registry overlay, and Pigweed's
+  rules_libusb wrapper, whose module extension applies its own template.
+  `bazel mod show_repo` shows where each BUILD file comes from, which upstream
+  version each home fetched, and that module resolution treats them as two
+  unrelated repositories.
+refs:
+  - "3.1.13:UpstreamBuildFileHome"
+  - "3.1.8:RegistryStructure"
+commands:
+  - command: "bazel mod graph --depth=1"
+    expect: success
+    description: "Shows libusb@1.0.30 and rules_libusb@0.1.0-rc2.bcr.1 as two direct modules. The wrapper's libusb version is not a module, so it does not appear in the graph."
+  - command: "bazel mod show_repo @libusb @wrapped_libusb"
+    expect: success
+    description: "Prints both repository definitions: remote_file_urls pointing at the BCR overlay for @libusb, and build_file pointing at the wrapper's libusb.BUILD for @wrapped_libusb."
+  - command: "python3 tools/assert_build_file_homes.py"
+    expect: success
+    description: "Asserts the overlay URL, the wrapper template label, the two upstream versions (1.0.30 and 1.0.27), and that the homes are separate repositories."
+bazel_version: "9.1.0"

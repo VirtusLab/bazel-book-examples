@@ -1,0 +1,4 @@
+module(name = "locked_graph_selection")
+
+lock = use_extension("//:importer.bzl", "locked")
+use_repo(lock, "locked", "palette_v1", "palette_v2", "blue_addon")

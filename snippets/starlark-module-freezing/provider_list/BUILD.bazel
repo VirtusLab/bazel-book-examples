@@ -1,0 +1,12 @@
+load(":defs.bzl", "os_bundle", "os_list")
+
+os_list(
+    name = "desktop",
+    oses = ["linux", "macos"],
+)
+
+os_bundle(
+    name = "everywhere",
+    base = ":desktop",
+    extra_os = "windows",
+)
